@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014014-E166-MalkounGraphAmplitudeModulusLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite undirected simple graph $G=(V,E)$, let $A_G$ be its graph amplitude, defined below on $C_G(\\mathbb R^3)$. Define\n$$\nc_G=\\inf\\{\\,|A_G(x)|:x\\in C_G(\\mathbb R^3)\\,\\}.\n$$\nMalkoun’s Conjecture B asserts that $c_G\\ge 1$ for every such graph.",
+          "title": "Malkoun’s uniform lower-bound conjecture for graph amplitude moduli",
+          "value": "The conjecture asks whether one is a uniform lower bound for the modulus of a complex geometric invariant on all finite simple graphs and all their admissible three-dimensional configurations."
+        },
+        "zh": {
+          "statement": "对每个有限无向简单图 $G=(V,E)$，令 $A_G$ 为下文定义在 $C_G(\\mathbb R^3)$ 上的图振幅，并令\n$$\nc_G=\\inf\\{\\,|A_G(x)|:x\\in C_G(\\mathbb R^3)\\,\\}.\n$$\nMalkoun 的猜想 B 断言对每个这样的图都有 $c_G\\ge 1$。",
+          "title": "Malkoun 的图振幅模统一下界猜想",
+          "value": "该猜想询问一是否为图振幅模的统一下界，要求它在每个有限简单图的全部容许三维构型上成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "Page eight, Section Three, Conjecture B immediately after Definition Three dot One and Equation Twenty-One.",
+        "path": "README.md",
+        "prior_credit": "Joseph Malkoun defined the graph amplitude and posed Conjecture B. His real-part bounds for stars and for paths with two to five vertices give the conjectured modulus bound for those graphs.",
+        "revision": "81b9b68e8c39489a5b39523423305ba42535d706",
+        "sha256": "18d785dab575b85b87f998af8249b2c1f6b9087b6940cbd2cddcabaae81812d0"
+      },
+      "state": "preparing",
+      "target_digest": "b47c4a497d2927e63f6dac896d9b20c7d5456ffc4110bdaeee458080fe8cbb68"
+    }
+  }
 }
