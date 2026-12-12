@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite undirected simple graph $G=(V,E)$",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "    ∀ (n : ℕ) (adjacent : Fin n → Fin n → Bool)\n      (symmetric : ∀ i j, adjacent i j = adjacent j i),\n      (∀ i, adjacent i i = false) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of an edge must occupy distinct points. Thus the configuration space is\n$$\nC_G(\\mathbb R^3)=\\{\\,x:V\\to\\mathbb R^3:x(v)\\ne x(w)\\text{ whenever }\\{v,w\\}\\in E\\,\\}.\n$$",
+      "id": "admissible-configurations",
+      "lean_fragment": "      let attainableModuli : Set ℝ := {r | ∃ (x : Fin n → Fin 3 → ℝ) (spinor : Arc → ℂ × ℂ),\n        (∀ e : Arc, x e.val.1 ≠ x e.val.2) ∧\n        (∀ e : Arc, isUnitEigenvector x e (spinor e)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_G=\\{\\,(v,w):\\{v,w\\}\\in E\\,\\}$ for the ordered edges and $\\operatorname{rev}(v,w)=(w,v)$ for reversal.",
+      "id": "ordered-edges",
+      "lean_fragment": "      let Arc := {ij : Fin n × Fin n // adjacent ij.1 ij.2 = true}\n      let reverse : Arc → Arc := fun e =>\n        ⟨(e.val.2, e.val.1), (symmetric e.val.2 e.val.1).trans e.property⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each ordered edge $e=(v,w)$, put $d=(d_1,d_2,d_3)=x(w)-x(v)$ and choose a unit vector $\\psi_e\\in\\mathbb C^2$ satisfying\n$$\n\\begin{pmatrix} d_3&d_1-\\mathrm i d_2\\\\ d_1+\\mathrm i d_2&-d_3\\end{pmatrix}\n\\psi_e=\\|d\\|_2\\psi_e.\n$$",
+      "id": "unit-pauli-eigenvectors",
+      "lean_fragment": "      let displacement (x : Fin n → Fin 3 → ℝ) (e : Arc) (k : Fin 3) : ℝ :=\n        x e.val.2 k - x e.val.1 k\n      let isUnitEigenvector (x : Fin n → Fin 3 → ℝ) (e : Arc) (spinor : ℂ × ℂ) : Prop :=\n        let dx : ℂ := (displacement x e 0 : ℂ)\n        let dy : ℂ := (displacement x e 1 : ℂ)\n        let dz : ℂ := (displacement x e 2 : ℂ)\n        let length : ℂ := (Real.sqrt\n          ((displacement x e 0) ^ 2 + (displacement x e 1) ^ 2 +\n            (displacement x e 2) ^ 2) : ℂ)\n        let u := spinor.1\n        let v := spinor.2\n        ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1 ∧\n        dz * u + (dx - Complex.I * dy) * v = length * u ∧\n        (dx + Complex.I * dy) * u - dz * v = length * v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose an orientation $\\Delta$ by taking one ordered edge from each reversal pair.",
+      "id": "one-orientation-per-edge",
+      "lean_fragment": "      let orientedEdges : Finset Arc := Finset.univ.filter fun e =>\n        e.val.1 < e.val.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_G$ be the group of permutations of $S_G$ that preserve the first vertex of every ordered edge.",
+      "id": "source-preserving-permutations",
+      "lean_fragment": "      let sourcePermutations : Finset (Equiv.Perm Arc) := Finset.univ.filter fun σ =>\n        ∀ e : Arc, (σ e).val.1 = e.val.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\omega(u,v)=u_1v_2-u_2v_1$, the graph amplitude is",
+      "id": "alternating-form",
+      "lean_fragment": "      let omega (u v : ℂ × ℂ) : ℂ := u.1 * v.2 - u.2 * v.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_G(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_G}\n \\prod_{e\\in\\Delta}\n \\omega\\bigl(\\psi_{\\sigma(e)},\\psi_{\\sigma(\\operatorname{rev}(e))}\\bigr)}\n{\\displaystyle\\prod_{e\\in\\Delta}\n \\omega\\bigl(\\psi_e,\\psi_{\\operatorname{rev}(e)}\\bigr)}.\n$$\nThe spinors for opposite directions are orthogonal and the denominator is nonzero. The ratio is independent of the orientation and of the phases of the chosen spinors. Empty products are one.",
+      "id": "normalized-amplitude",
+      "lean_fragment": "      let amplitude (spinor : Arc → ℂ × ℂ) : ℂ :=\n        (Finset.sum sourcePermutations fun σ =>\n          Finset.prod orientedEdges fun e =>\n            omega (spinor (σ e)) (spinor (σ (reverse e)))) /\n        (Finset.prod orientedEdges fun e => omega (spinor e) (spinor (reverse e)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite undirected simple graph $G=(V,E)$, let $A_G$ be its graph amplitude, defined below on $C_G(\\mathbb R^3)$. Define\n$$\nc_G=\\inf\\{\\,|A_G(x)|:x\\in C_G(\\mathbb R^3)\\,\\}.\n$$\nMalkoun’s Conjecture B asserts that $c_G\\ge 1$ for every such graph.",
+      "id": "universal-infimum-bound",
+      "lean_fragment": "      let attainableModuli : Set ℝ := {r | ∃ (x : Fin n → Fin 3 → ℝ) (spinor : Arc → ℂ × ℂ),\n        (∀ e : Arc, x e.val.1 ≠ x e.val.2) ∧\n        (∀ e : Arc, isUnitEigenvector x e (spinor e)) ∧\n        r = ‖amplitude spinor‖}\n      1 ≤ sInf attainableModuli",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-81b9b68e8c39489a5b39523423305ba42535d706",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement represents arbitrary finite simple graphs and configurations in real three dimensional space. It expands the amplitude into a normalized sum of edge contractions and states the lower bound on the infimum of all attainable moduli.",
+      "credit": "Joseph Malkoun introduced the graph amplitude and posed Conjecture B. He proved real part estimates for stars and paths with two to five vertices, which give the modulus lower bound for those graphs.",
+      "motivation": "Malkoun extends the Atiyah problem from complete graphs to finite simple graphs. He asks whether one is a uniform lower bound for the modulus of the amplitude over every graph and all admissible configurations.",
+      "statement": "For every finite undirected simple graph $G=(V,E)$, let $A_G$ be its graph amplitude, defined below on $C_G(\\mathbb R^3)$. Define\n$$\nc_G=\\inf\\{\\,|A_G(x)|:x\\in C_G(\\mathbb R^3)\\,\\}.\n$$\nMalkoun’s Conjecture B asserts that $c_G\\ge 1$ for every such graph.",
+      "title": "Malkoun’s uniform lower-bound conjecture for graph amplitude moduli"
+    },
+    "zh": {
+      "contribution": "形式化陈述将任意有限简单图编号，保留三维实空间中每个容许构型，用归一化的逐边收缩求和定义振幅，并对所有可取的振幅模陈述下确界的下界。",
+      "credit": "Joseph Malkoun 定义图振幅并提出猜想 B。他证明星形图和两个至五个顶点的路径图满足相应的实部下界，由此得到这些图的振幅模下界。",
+      "motivation": "Malkoun 将 Atiyah 点构型问题从完全图推广到有限简单图，并询问一是否为所有这些图及其全部容许构型的振幅模的统一下界。",
+      "statement": "对每个有限无向简单图 $G=(V,E)$，令 $A_G$ 为下文定义在 $C_G(\\mathbb R^3)$ 上的图振幅，并令\n$$\nc_G=\\inf\\{\\,|A_G(x)|:x\\in C_G(\\mathbb R^3)\\,\\}.\n$$\nMalkoun 的猜想 B 断言对每个这样的图都有 $c_G\\ge 1$。",
+      "title": "Malkoun 的图振幅模统一下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014014-E166-MalkounGraphAmplitudeModulusLowerBound",
+  "review_scope": {
+    "boundary_cases": "Vertices with no connecting edge may coincide. For a graph with no edges, including the graph with no vertices, there is one permutation of the empty arc set and the two products are one, so the amplitude and its infimum are one. Every disconnected finite simple graph is in scope.",
+    "correspondence": {
+      "conclusion": "The real infimum of all attainable complex amplitude moduli for each graph is at least one. The lower bound applies to all admissible configurations and permits equality.",
+      "correspondence": "A numbering of the finite vertex set gives the Boolean adjacency and ordered edge subtype. The coordinate equations multiply the normalized Pauli relation by the positive displacement length. The product and sum expand the tensor contraction, and the attainable set is its modulus image.",
+      "definitions": "Section 2 defines configurations, edge directions, normalized positive Pauli eigenvectors, source-preserving permutations and the alternating form. Equations 8, 9 and 13 combine these into the normalized complex amplitude used in the target.",
+      "hypotheses": "The graph is finite, undirected and simple. Admissibility requires exactly that positions differ at endpoints of each edge. The spinors are chosen with unit norm and positive eigenvalue in the direction from the first endpoint to the second.",
+      "reviewer": "site-review-BXV-5wncS_uCbx_b_rf9PUqvjOlh_ORWtk8z4vIR7aQ",
+      "scope": "Conjecture B is the all-graph modulus question. Conjecture A asks about nonvanishing, Conjecture C concerns the real part on trees and the question in Section 6 concerns the real part on connected graphs. The optimal graph-specific bounds are a further question in Section 8.",
+      "source_statement": "Definition 3.1 and equation 21 in Section 3, page 8 of the third arXiv version define the infimum of the graph amplitude modulus. Conjecture B immediately below asserts that this quantity is at least one for every finite undirected simple graph."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the graph and amplitude data inline. The mathematical correspondence uses Section 2 for the amplitude and Section 3 for the infimum. The partial results and the implication from Conjecture D to Conjecture C are background.",
+    "domains": "Vertices are indexed by a finite set, positions by three real coordinates, spinors by pairs of complex numbers, and amplitudes by complex numbers. The moduli and their infimum are real.",
+    "nonvacuity": "Assign distinct collinear positions using the vertex indices. For each arc the Pauli matrix has the positive displacement length as a simple eigenvalue with a unit eigenvector. The set of attainable moduli is therefore nonempty, and zero is a lower bound.",
+    "preparer": "site-publication-81b9b68e8c39489a5b39523423305ba42535d706",
+    "reviewer": "site-review-BXV-5wncS_uCbx_b_rf9PUqvjOlh_ORWtk8z4vIR7aQ",
+    "source_sha256": "18d785dab575b85b87f998af8249b2c1f6b9087b6940cbd2cddcabaae81812d0",
+    "target_digest": "b47c4a497d2927e63f6dac896d9b20c7d5456ffc4110bdaeee458080fe8cbb68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph Malkoun"
+    ],
+    "locator": "Page eight, Section Three, Conjecture B immediately after Definition Three dot One and Equation Twenty-One.",
+    "path": "README.md",
+    "prior_credit": "Joseph Malkoun defined the graph amplitude and posed Conjecture B. His real-part bounds for stars and for paths with two to five vertices give the conjectured modulus bound for those graphs.",
+    "revision": "81b9b68e8c39489a5b39523423305ba42535d706",
+    "sha256": "18d785dab575b85b87f998af8249b2c1f6b9087b6940cbd2cddcabaae81812d0"
+  },
+  "source_digest": "18d785dab575b85b87f998af8249b2c1f6b9087b6940cbd2cddcabaae81812d0",
+  "sources": {
+    "README.md": {
+      "sha256": "18d785dab575b85b87f998af8249b2c1f6b9087b6940cbd2cddcabaae81812d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (adjacent : Fin n → Fin n → Bool)\n      (symmetric : ∀ i j, adjacent i j = adjacent j i),\n      (∀ i, adjacent i i = false) →\n      let Arc := {ij : Fin n × Fin n // adjacent ij.1 ij.2 = true}\n      let reverse : Arc → Arc := fun e =>\n        ⟨(e.val.2, e.val.1), (symmetric e.val.2 e.val.1).trans e.property⟩\n      let orientedEdges : Finset Arc := Finset.univ.filter fun e =>\n        e.val.1 < e.val.2\n      let sourcePermutations : Finset (Equiv.Perm Arc) := Finset.univ.filter fun σ =>\n        ∀ e : Arc, (σ e).val.1 = e.val.1\n      let displacement (x : Fin n → Fin 3 → ℝ) (e : Arc) (k : Fin 3) : ℝ :=\n        x e.val.2 k - x e.val.1 k\n      let isUnitEigenvector (x : Fin n → Fin 3 → ℝ) (e : Arc) (spinor : ℂ × ℂ) : Prop :=\n        let dx : ℂ := (displacement x e 0 : ℂ)\n        let dy : ℂ := (displacement x e 1 : ℂ)\n        let dz : ℂ := (displacement x e 2 : ℂ)\n        let length : ℂ := (Real.sqrt\n          ((displacement x e 0) ^ 2 + (displacement x e 1) ^ 2 +\n            (displacement x e 2) ^ 2) : ℂ)\n        let u := spinor.1\n        let v := spinor.2\n        ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1 ∧\n        dz * u + (dx - Complex.I * dy) * v = length * u ∧\n        (dx + Complex.I * dy) * u - dz * v = length * v\n      let omega (u v : ℂ × ℂ) : ℂ := u.1 * v.2 - u.2 * v.1\n      let amplitude (spinor : Arc → ℂ × ℂ) : ℂ :=\n        (Finset.sum sourcePermutations fun σ =>\n          Finset.prod orientedEdges fun e =>\n            omega (spinor (σ e)) (spinor (σ (reverse e)))) /\n        (Finset.prod orientedEdges fun e => omega (spinor e) (spinor (reverse e)))\n      let attainableModuli : Set ℝ := {r | ∃ (x : Fin n → Fin 3 → ℝ) (spinor : Arc → ℂ × ℂ),\n        (∀ e : Arc, x e.val.1 ≠ x e.val.2) ∧\n        (∀ e : Arc, isUnitEigenvector x e (spinor e)) ∧\n        r = ‖amplitude spinor‖}\n      1 ≤ sInf attainableModuli\n",
+    "state": "preparing",
+    "target_digest": "b47c4a497d2927e63f6dac896d9b20c7d5456ffc4110bdaeee458080fe8cbb68"
+  },
+  "target_id": "proposition"
+}

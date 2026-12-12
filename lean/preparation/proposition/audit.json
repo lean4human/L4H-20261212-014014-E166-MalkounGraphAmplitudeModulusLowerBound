@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural vertex count includes zero. There are also graphs with isolated vertices or several connected components.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The lower-bound proposition is asserted for every adjacency relation satisfying these two conditions.",
+      "definitions": "A numbering identifies the vertices with a finite index type. A true Boolean entry encodes membership of the corresponding unordered edge.",
+      "dependencies": "The model uses finite indices and Boolean functions from Mathlib. Section 2 permits a numbering of the vertices and Section 3 fixes the graph class.",
+      "hypotheses": "Symmetry and a false diagonal give exactly undirected adjacency without loops. A Boolean entry represents an edge at most once.",
+      "nonvacuity": "Every finite undirected simple graph has a numbering and a symmetric loopless adjacency relation. An all-false adjacency is available for every vertex count.",
+      "quantifiers": "The outer quantifiers range over every natural vertex count and every Boolean adjacency relation on that vertex set.",
+      "scope_and_credit": "Malkoun fixes the class of all finite undirected simple graphs at the start of Section 3 and in Definition 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated vertices are unrestricted. Distinct nonadjacent vertices may have the same position, and an edge-free graph has no endpoint restrictions.",
+      "clause": "admissible-configurations",
+      "conclusion": "Every admissible configuration contributes to the modulus image when paired with its unit spinors.",
+      "definitions": "The three coordinates at each vertex are a point of real three dimensional space, and inequality of the coordinate functions is point inequality.",
+      "dependencies": "The edge subtype identifies the exact pairs tested. The position restriction is what makes the displacement length positive for the Pauli relation.",
+      "hypotheses": "The position inequality is imposed on exactly the endpoints of edges. Reversing an arc repeats the same constraint with the endpoints exchanged.",
+      "nonvacuity": "Assign the vertex indices as first coordinates and use zero for the other coordinates to get distinct positions on every edge.",
+      "quantifiers": "Each real position map used to witness membership in the attainable set is constrained at every ordered edge.",
+      "scope_and_credit": "Malkoun defines this space on page 3. It applies equally to connected graphs and graphs with multiple components.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the graph has no edges the subtype is empty. An isolated vertex contributes no arc.",
+      "clause": "ordered-edges",
+      "conclusion": "Each undirected edge gives exactly a two-element pair of reversed arcs, as required by the amplitude construction.",
+      "definitions": "The subtype is the ordered edge set of Section 2. The reversal map exchanges the entries of the pair and uses symmetry to supply membership.",
+      "dependencies": "The reversal map uses the outer symmetry proof. The loopless assumption is used when pairing arcs and selecting one direction.",
+      "hypotheses": "Graph symmetry implies that the swapped ordered pair is present, and the false diagonal makes the two ordered pairs distinct.",
+      "nonvacuity": "Whenever an unordered edge exists, both orders satisfy the subtype predicate and supply a valid pair for the product.",
+      "quantifiers": "The arc subtype includes every ordered vertex pair whose Boolean adjacency is true. Reversal is defined for every arc.",
+      "scope_and_credit": "This is Malkoun's ordered pair indexing on page 4, including the reversal pairs used for orientations and contractions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing an arc to its reverse negates the displacement matrix and keeps its length fixed. The two unit spinors belong to opposite eigenspaces of the same Hermitian matrix.",
+      "clause": "unit-pauli-eigenvectors",
+      "conclusion": "The two component equations express the positive eigenvalue for the unnormalized displacement matrix. The accepted spinors are exactly the normalized positive eigenspinors of the paper.",
+      "definitions": "The displacement is the head position minus the tail position. The diagonal entries are the third coordinate and its negative, and the off-diagonal entries use the opposite imaginary signs from the Pauli matrices.",
+      "dependencies": "Equations 1 through 5 specify the Pauli matrices and normalized eigenvector. The finite Euclidean length is the square root of the sum of the three squared coordinate differences.",
+      "hypotheses": "Distinct edge endpoints give positive Euclidean length, so multiplying the original normalized direction equation by that length is reversible. The sum of squared complex norms is one.",
+      "nonvacuity": "The matrix for each nonzero real displacement has the positive length as an eigenvalue, with a one-dimensional eigenspace containing unit vectors.",
+      "quantifiers": "For each arc and a fixed configuration, choose a two-component complex spinor. Membership in the attainable set requires the eigenvector condition for every arc.",
+      "scope_and_credit": "Malkoun introduces these spinors on page 3 for the direction of an ordered edge. Their phase ambiguity is accounted for by the normalization on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge-free graph produces an empty set of oriented edges, so each edge product is one.",
+      "clause": "one-orientation-per-edge",
+      "conclusion": "Every edge occurs exactly once in each product, and swapping its chosen direction changes both the numerator and denominator by the same sign.",
+      "definitions": "The ordinary ordering of the finite vertex labels chooses a concrete orientation allowed by the source definition.",
+      "dependencies": "This choice uses the finite index order. Independence from the particular choice follows by the sign cancellation in equation 13.",
+      "hypotheses": "The graph is loopless, so distinct endpoints are strictly ordered in exactly one direction. Symmetry gives both arcs before filtering.",
+      "nonvacuity": "For each actual edge exactly one of the two ordered endpoint pairs passes the strict comparison.",
+      "quantifiers": "The product runs over the arcs whose tail index is strictly smaller than the head index, selecting one representative for each edge.",
+      "scope_and_credit": "The orientation choice comes from Section 2 on page 4. The contraction discussion on page 5 explains its cancellation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty arc set has a single permutation, and a source vertex with no incident edge requires no additional factor.",
+      "clause": "source-preserving-permutations",
+      "conclusion": "The filtered finite set includes each group element once. The amplitude uses its ordinary sum with no averaging by the group size.",
+      "definitions": "The condition on the image of an arc is exactly preservation of the first coordinate, so the selected permutations form the source-preserving group.",
+      "dependencies": "The finite permutation type and its filter give the same summation index as the group element sum in equation 9.",
+      "hypotheses": "The permutations act on existing arcs, and the source condition imposes only the equality of the first vertices.",
+      "nonvacuity": "The identity permutation preserves every first coordinate and is present for every graph.",
+      "quantifiers": "The sum ranges over all permutations of the finite arc set, filtered by first-vertex preservation on every arc.",
+      "scope_and_credit": "Malkoun defines the group by preserving the source of each ordered edge on page 4 and uses its sum on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal columns give zero, and interchanging two columns negates the value. Opposite-direction unit spinors give a nonzero value.",
+      "clause": "alternating-form",
+      "conclusion": "These contractions give the scalar edge factors in the normalized amplitude, with the sign of equation 7.",
+      "definitions": "The two terms compute the complex bilinear two-by-two determinant with the first supplied spinor as the first column.",
+      "dependencies": "The coordinate expression is equation 7 with the two columns named by separate vector variables.",
+      "hypotheses": "Both arguments are pairs of complex coordinates. The alternating form is defined on all such pairs.",
+      "nonvacuity": "Orthogonal unit columns are linearly independent and hence have a nonzero determinant. The normalization uses precisely these original columns.",
+      "quantifiers": "Each invocation takes the supplied ordered pair of spinors, so its value depends on the order of the two complex columns.",
+      "scope_and_credit": "The skew-symmetric complex bilinear form used here is the one Malkoun specifies on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing one selected orientation negates its factor everywhere and cancels in the quotient. The empty products and the single empty permutation give amplitude one on edge-free graphs.",
+      "clause": "normalized-amplitude",
+      "conclusion": "The quotient equals the expansion of the right action and the contractions in equation 13, divided by the normalization of equation 8.",
+      "definitions": "The numerator contracts the spinors at both permuted arc indices in each reverse pair. The denominator contracts the original spinors in those same ordered pairs.",
+      "dependencies": "Equations 6 through 9 define the tensor, alternating pairing, normalization and group sum. Equations 12 and 13 identify the scalar amplitude.",
+      "hypotheses": "Opposite displacements give opposite eigenspaces of a Hermitian matrix. Their unit spinors are orthogonal, so every determinant in the denominator is nonzero.",
+      "nonvacuity": "Each arc occurs once in the product for any permutation. Its phase factor is shared by numerator and denominator, so all choices of unit spinors give the same amplitude.",
+      "quantifiers": "There is one summand per source-preserving permutation and one factor per oriented edge in each product.",
+      "scope_and_credit": "The normalized amplitude is Malkoun's definition in Section 2, and the two constructions are stated to agree on pages 5 and 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted and occurs for graphs with no edges. Disconnected graphs are included in the statement of the uniform bound.",
+      "clause": "universal-infimum-bound",
+      "conclusion": "The final non-strict inequality says that one is at most the real infimum of the attainable moduli, in the same direction as Conjecture B.",
+      "definitions": "The attainable set is exactly the image of the graph configuration space under the modulus of its amplitude, because the ratio is independent of spinor phases.",
+      "dependencies": "The real infimum is applied to the normalized amplitude modulus from Section 2. Definition 3.1 gives exactly this infimum in equation 21.",
+      "hypotheses": "Membership requires endpoint separation and the unit positive-eigenvector relation on every arc. The graph quantifiers cover every connectedness pattern.",
+      "nonvacuity": "Distinct positions and unit eigenvectors provide an attainable value. Moduli are nonnegative, which supplies a real lower bound for the nonempty set.",
+      "quantifiers": "For each finite simple graph, the real set consists of the moduli from every admissible position map and every allowed unit spinor family.",
+      "scope_and_credit": "Joseph Malkoun asks for the uniform modulus bound in Conjecture B on page 8. The question of expressing the optimal bound for each graph appears on page 18.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c59da5fbb877b530ce317912deb959d6e9b948f8c1e247c1b020df9fffb8b8b8",
+  "repository": "lean4human/L4H-20261212-014014-E166-MalkounGraphAmplitudeModulusLowerBound",
+  "reviewer_operation": "site-review-BXV-5wncS_uCbx_b_rf9PUqvjOlh_ORWtk8z4vIR7aQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the full quantifier over finite undirected simple graphs and the non-strict lower bound on their infima from Definition 3.1 and Conjecture B. Its definitions resolve every ingredient of the target using Section 2, from finite vertices and admissible positions to reversed arcs, positive Pauli spinors, the source permutation sum and the normalized alternating edge product. These ingredients produce precisely the real set of moduli used in equation 21, including graphs with isolated vertices, disconnected graphs and graphs with no edges. The full frozen conjecture is attributed to Joseph Malkoun.",
+  "source_digest": "18d785dab575b85b87f998af8249b2c1f6b9087b6940cbd2cddcabaae81812d0",
+  "target_id": "proposition"
+}
